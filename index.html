@@ -25,8 +25,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://kit.fontawesome.com/a2d9b1e3f6.js" crossorigin="anonymous"></script>
   <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
-  <link rel="stylesheet" href="style.css?v=94" />
-  <script src="app.js?v=91" defer></script>
+  <link rel="stylesheet" href="style.css?v=95" />
+  <script src="app.js?v=92" defer></script>
 </head>
 <body>
 
@@ -196,7 +196,7 @@
         <div class="step-num">2</div>
         <div class="step-content">
           <h3>Join to save (optional)</h3>
-          <p>Members pay ₹400 a month or ₹3,999 a year and save about 15% on average, up to 35% on some items.</p>
+          <p>Members pay <s class="was">₹400</s> ₹200 a month or <s class="was">₹3,999</s> ₹2,000 a year (launch offer, 50% off) and save about 15% on average, up to 35% on some items.</p>
         </div>
       </div>
       <div class="step">
@@ -272,25 +272,28 @@
       </div>
       <div class="ms-math">
         <div class="ms-math-title">When does membership pay for itself?</div>
+        <div class="promo-pill promo-pill--small">Launch offer: 50% off, so it pays for itself sooner</div>
         <div class="ms-math-cols">
           <div class="ms-math-col">
-            <div class="ms-math-plan">Monthly · ₹400</div>
-            <div class="ms-math-line">You come out ahead once you order about <strong>₹2,700</strong> a month.</div>
-            <div class="ms-math-eg">At ₹3,000 a month you save about ₹450, which is ₹50 more than the fee.</div>
+            <div class="ms-math-plan">Monthly · <s class="was">₹400</s> ₹200</div>
+            <div class="ms-math-line">You come out ahead once you order about <s class="was">₹2,700</s> <strong>₹1,350</strong> a month.</div>
+            <div class="ms-math-eg">At ₹3,000 a month you save about ₹450, which is <s class="was">₹50</s> <strong>₹250</strong> more than the fee.</div>
           </div>
           <div class="ms-math-col">
-            <div class="ms-math-plan">Annual · ₹3,999 (₹333 a month)</div>
-            <div class="ms-math-line">You come out ahead once you order about <strong>₹2,200</strong> a month.</div>
-            <div class="ms-math-eg">At ₹3,000 a month you save about ₹5,400 a year, which is about ₹1,400 more than the fee.</div>
+            <div class="ms-math-plan">Annual · <s class="was">₹3,999</s> ₹2,000 (₹167 a month)</div>
+            <div class="ms-math-line">You come out ahead once you order about <s class="was">₹2,200</s> <strong>₹1,100</strong> a month.</div>
+            <div class="ms-math-eg">At ₹3,000 a month you save about ₹5,400 a year, which is about <s class="was">₹1,400</s> <strong>₹3,400</strong> more than the fee.</div>
           </div>
         </div>
       </div>
-      <div class="ssb-fineprint">Estimates based on the average member discount of about 15% across our catalogue, rounded. Your savings depend on what you buy. Member prices apply automatically at checkout for active members.</div>
+      <div class="ssb-fineprint">Estimates based on the average member discount of about 15% across our catalogue, rounded, and on the launch-offer fee. Struck-through figures are at the regular fee. Your savings depend on what you buy. Member prices apply automatically at checkout for active members.</div>
     </div>
       <div class="ms-divider"></div>
       <div class="section-eyebrow">Membership</div>
       <div class="section-title" style="color:#fff">Join &amp; save on every order</div>
       <p class="section-desc" style="color:rgba(255,255,255,0.6); margin:0 auto 32px;">Member pricing and doorstep delivery to your apartment.</p>
+
+      <div class="promo-pill">🎉 Launch offer: 50% off membership</div>
 
       <div class="membership-perks">
         <div class="perk"><span class="perk-icon">💰</span> Save about 15% on average — up to 35% on some items</div>
@@ -301,15 +304,15 @@
       <div class="ms-plans-row">
         <div class="ms-plan-card">
           <div class="ms-plan-name">Monthly</div>
-          <div class="ms-plan-price">₹400</div>
+          <div class="ms-plan-price"><s class="was">₹400</s> ₹200</div>
           <div class="ms-plan-period">/month</div>
         </div>
         <div class="ms-plan-card featured">
           <div class="ms-plan-badge">Best Value</div>
           <div class="ms-plan-name">Annual</div>
-          <div class="ms-plan-price">₹3,999</div>
+          <div class="ms-plan-price"><s class="was">₹3,999</s> ₹2,000</div>
           <div class="ms-plan-period">/year</div>
-          <div class="ms-plan-note">2 months free</div>
+          <div class="ms-plan-note">2 months free · 50% off</div>
         </div>
       </div>
       <button class="btn-gold" onclick="openMembershipModal()">Join CommunitE</button>
@@ -364,14 +367,14 @@
     <h3 class="faq-group">Membership</h3>
     <div class="faq-list">
       <details class="faq-item"><summary>What does membership cost?</summary>
-        <div class="faq-a">&#8377;400 a month, or &#8377;3,999 a year (about &#8377;333 a month). Both renew automatically through AutoPay on Cashfree's secure page.</div></details>
+        <div class="faq-a">Launch offer, 50% off: &#8377;200 a month (usually <s class="was">&#8377;400</s>), or &#8377;2,000 a year (usually <s class="was">&#8377;3,999</s>), which is about &#8377;167 a month. Both plans renew automatically through AutoPay on Cashfree's secure page.</div></details>
       <details class="faq-item"><summary>How much will I save?</summary>
-        <div class="faq-a">About 15% on average against the regular price, and up to 35% on some items. What you save depends on what you buy. The monthly plan pays for itself at roughly &#8377;2,700 of regular-price shopping a month, and the annual plan at roughly &#8377;2,200 a month.</div></details>
+        <div class="faq-a">About 15% on average against the regular price, and up to 35% on some items. What you save depends on what you buy. At the launch-offer fee, the monthly plan pays for itself at roughly &#8377;1,350 of regular-price shopping a month (<s class="was">&#8377;2,700</s> at the regular fee), and the annual plan at roughly &#8377;1,100 a month (<s class="was">&#8377;2,200</s>).</div></details>
       <details class="faq-item"><summary>How do I cancel?</summary>
         <div class="faq-a">You can cancel anytime; it stops future auto-renewal charges. If you paid by UPI, open your UPI app, go to AutoPay / Mandates and cancel "CommunitE". If you paid by card, tap &#11088; Member at the top of the page, then <em>Cancel auto-renewal</em>, and we'll cancel the card mandate within 24 hours. Please cancel at least 2 days before your renewal date.</div></details>
       <details class="faq-item"><summary>Do I get a refund if I cancel?</summary>
         <div class="faq-a"><strong>Monthly plan:</strong> no refund for the current month; your membership stays active until the end of the month you've paid for.<br>
-          <strong>Annual plan:</strong> your membership stays active until the end of your current paid month, counted from the day you joined (a part month counts as a full month). We refund the rest: &#8377;3,999 minus &#8377;400 for each month used, back to your original payment method within 7 working days.<br>
+          <strong>Annual plan:</strong> your membership stays active until the end of your current paid month, counted from the day you joined (a part month counts as a full month). We refund the rest: &#8377;2,000 minus &#8377;200 for each month used, back to your original payment method within 7 working days.<br>
           If a renewal is charged by mistake or twice, we refund it in full.</div></details>
     </div>
 
@@ -710,13 +713,13 @@
           <div class="member-plans">
             <div class="member-plan" id="planMonthly" onclick="selectPlan('monthly')">
               <div class="plan-badge-label">Monthly</div>
-              <div class="plan-price">₹400<span>/month</span></div>
+              <div class="plan-price"><s class="was">₹400</s> ₹200<span>/month</span></div>
               <div class="plan-desc">Pay month to month, cancel anytime</div>
             </div>
             <div class="member-plan member-plan--featured" id="planAnnual" onclick="selectPlan('annual')">
-              <div class="plan-save-tag">Save ₹801/yr</div>
+              <div class="plan-save-tag">50% off · Save ₹400/yr</div>
               <div class="plan-badge-label">Annual</div>
-              <div class="plan-price">₹3,999<span>/year</span></div>
+              <div class="plan-price"><s class="was">₹3,999</s> ₹2,000<span>/year</span></div>
               <div class="plan-desc">Best value — 2 months free!</div>
             </div>
           </div>
@@ -760,7 +763,7 @@
                 <br><strong>Paid by card:</strong> tap <em>Cancel auto-renewal</em> in your membership panel here (tap <strong>&#11088; Member</strong> at the top of the page, then <em>Cancel auto-renewal</em>) and we&rsquo;ll cancel the card mandate within 24 hours. Many banks also let you cancel card standing instructions in their app or net banking.
                 <br>UPI members can use the panel here too.</li>
               <li><strong>Monthly plan:</strong> no refund for the current month. Your membership stays active until the end of the month you&rsquo;ve paid for.</li>
-              <li><strong>Annual plan:</strong> your membership stays active until the end of your current paid month, counted from the day you joined (a part month counts as a full month). We refund the rest: &#8377;3,999 minus &#8377;400 for each month used, back to your original payment method within 7 working days.</li>
+              <li><strong>Annual plan:</strong> your membership stays active until the end of your current paid month, counted from the day you joined (a part month counts as a full month). We refund the rest: &#8377;2,000 minus &#8377;200 for each month used, back to your original payment method within 7 working days.</li>
               <li>Please cancel at least 2 days before your renewal date. If a renewal is charged by mistake or twice, we refund it in full.</li>
             </ul>
           </details>
@@ -795,7 +798,7 @@
                 <br><strong>Paid by card:</strong> tap <em>Cancel auto-renewal</em> in your membership panel here (tap <strong>&#11088; Member</strong> at the top of the page, then <em>Cancel auto-renewal</em>) and we&rsquo;ll cancel the card mandate within 24 hours. Many banks also let you cancel card standing instructions in their app or net banking.
                 <br>UPI members can use the panel here too.</li>
                 <li><strong>Monthly plan:</strong> no refund for the current month. Your membership stays active until the end of the month you&rsquo;ve paid for.</li>
-                <li><strong>Annual plan:</strong> your membership stays active until the end of your current paid month, counted from the day you joined (a part month counts as a full month). We refund the rest: &#8377;3,999 minus &#8377;400 for each month used, back to your original payment method within 7 working days.</li>
+                <li><strong>Annual plan:</strong> your membership stays active until the end of your current paid month, counted from the day you joined (a part month counts as a full month). We refund the rest: &#8377;2,000 minus &#8377;200 for each month used, back to your original payment method within 7 working days.</li>
                 <li>Please cancel at least 2 days before your renewal date. If a renewal is charged by mistake or twice, we refund it in full.</li>
               </ul>
             </details>
@@ -941,7 +944,7 @@
         <!-- OWNER: confirm this duplicate-payment promise before going live -->
         <p class="policy-note"><strong>Charged twice or by mistake.</strong> Message us on WhatsApp with the payment details and we refund the extra charge to your original payment method.</p>
         <p class="policy-note"><strong>Monthly membership.</strong> No refund for the current month. Your membership stays active until the end of the month you've paid for.</p>
-        <p class="policy-note"><strong>Annual membership.</strong> Your membership stays active until the end of your current paid month, counted from the day you joined (a part month counts as a full month). We refund the rest: &#8377;3,999 minus &#8377;400 for each month used, back to your original payment method within 7 working days.</p>
+        <p class="policy-note"><strong>Annual membership.</strong> Your membership stays active until the end of your current paid month, counted from the day you joined (a part month counts as a full month). We refund the rest: &#8377;2,000 minus &#8377;200 for each month used, back to your original payment method within 7 working days.</p>
         <p class="policy-note"><strong>Renewals.</strong> Please cancel at least 2 days before your renewal date. If a renewal is charged by mistake or twice, we refund it in full.</p>
         <p class="policy-note">Questions? Message us on WhatsApp or call <a href="tel:+918951048013">+91 89510 48013</a>.</p>
       </div>

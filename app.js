@@ -4,7 +4,10 @@
 
 const apiBase = "https://nutte-communite-994718298855.asia-south1.run.app";
 const DELIVERY_CHARGE = 50;
-const MEMBERSHIP_PRICES = { monthly: 400, annual: 3999 };
+/* LAUNCH OFFER: 50% off. Keep in step with MEMBERSHIP_AMOUNTS in cashfree_integration.py.
+   To end the offer, set these back to the regular prices (400 / 3999) and remove the promo markup. */
+const MEMBERSHIP_PRICES = { monthly: 200, annual: 2000 };
+const MEMBERSHIP_REGULAR_PRICES = { monthly: 400, annual: 3999 };
 
 /* Cashfree checkout mode: "sandbox" while testing, change to "production" at launch */
 const CASHFREE_MODE = "production";
@@ -1672,7 +1675,7 @@ function openMembershipModal() {
   if (memberState.status === 'active') {
     showMemberStep(3);
     $('memberActiveName').textContent = `Welcome back, ${memberState.name || 'Member'}!`;
-    $('memberActivePlan').textContent = memberState.plan === 'annual' ? 'Annual ₹3,999/yr' : 'Monthly ₹400/mo';
+    $('memberActivePlan').textContent = memberState.plan === 'annual' ? 'Annual plan' : 'Monthly plan';
     $('memberActiveExpiry').textContent = memberState.expiry ? formatDate(memberState.expiry) : '—';
   }
 }
@@ -1747,7 +1750,7 @@ async function lookupMemberCustomer() {
         memberState = { isMember: true, status: 'active', plan: c.membership_plan, expiry: c.membership_expiry, name: c.full_name, mobile }; refreshSaveBadges();
         showMemberStep(3);
         $('memberActiveName').textContent = `You're already a member, ${c.full_name}!`;
-        $('memberActivePlan').textContent = c.membership_plan === 'annual' ? 'Annual ₹3,999/yr' : 'Monthly ₹400/mo';
+        $('memberActivePlan').textContent = c.membership_plan === 'annual' ? 'Annual plan' : 'Monthly plan';
         $('memberActiveExpiry').textContent = c.membership_expiry ? formatDate(c.membership_expiry) : '—';
         return;
       }
@@ -1778,7 +1781,7 @@ function goToMemberPayment() {
   if (!selectedMemberPlan) { alert('Please select a plan first'); return; }
 
   const amount = MEMBERSHIP_PRICES[selectedMemberPlan];
-  const planLabel = selectedMemberPlan === 'annual' ? 'Annual — ₹3,999/year' : 'Monthly — ₹400/month';
+  const planLabel = selectedMemberPlan === 'annual' ? 'Annual — ₹2,000/year (50% off ₹3,999)' : 'Monthly — ₹200/month (50% off ₹400)';
 
   $('paymentPlanLabel').textContent = planLabel;
   $('paymentAmount').textContent = `₹${amount}` + (selectedMemberPlan === 'annual' ? ' / year' : ' / month');
@@ -2939,7 +2942,7 @@ async function toggleCancelRequest() {
     const until = formatDate(d.benefits_end);
     if (d.plan === 'annual') {
       est.innerHTML = d.refund > 0
-        ? `If you cancel today, your membership stays active until <strong>${until}</strong> and you&rsquo;ll be refunded <strong>₹${Number(d.refund).toLocaleString('en-IN')}</strong> (₹3,999 minus ₹400 for each of the ${d.months_used} month(s) used) to your original payment method within 7 working days.`
+        ? `If you cancel today, your membership stays active until <strong>${until}</strong> and you&rsquo;ll be refunded <strong>₹${Number(d.refund).toLocaleString('en-IN')}</strong> (₹2,000 minus ₹200 for each of the ${d.months_used} month(s) used) to your original payment method within 7 working days.`
         : `If you cancel today, your membership stays active until <strong>${until}</strong>. No refund is due, because ${d.months_used} month(s) of your annual plan are already used.`;
     } else {
       est.innerHTML = `If you cancel today, your membership stays active until <strong>${until}</strong>. Monthly memberships aren&rsquo;t refunded for the current month.`;
